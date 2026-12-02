@@ -1,6 +1,6 @@
 """AluPC-Tastenbox – Einbau-Gehäuse für ein Loch in einer Holzplatte (CadQuery). Entwurf 5.
 
-Entwurf 5: kleines Dreh-Poti (Ø ~16 mm, Gewinde M7, eigener Knopf) statt des 10-Gang-Potis; Zählwerk bleibt.
+Entwurf 5: kleines Dreh-Poti (Ø ~16 mm, Gewindehals 8–9 mm, eigener Knopf) statt des 10-Gang-Potis; Zählwerk bleibt.
 Ein dünner Rand (Flansch) läuft
 rundum 10 mm über – er liegt auf der Holzplatte auf; oben schauen 16 mm heraus, der Rest steckt unter dem Holz.
 
@@ -77,10 +77,10 @@ lip_h = 1.6
 # Rechte Spalte
 col_w = 56.0
 
-# Poti (Bauart WH148/RV16: Gehäuse Ø ~16 mm, Gewindehals M7, Lötfahnen im 5-mm-Raster) – Hals durch den Deckel,
+# Poti (Bauart WH148/RV16: Gehäuse Ø ~16 mm, Gewindehals 8–9 mm, Lötfahnen im 5-mm-Raster) – Hals durch den Deckel,
 # Zahnscheibe + Mutter oben. Die kleine Nase neben dem Hals mit der Zange abbiegen (sonst liegt es nicht flach an).
 pot_body_d = 16.0      # aus Fotos geschätzt – nur zur Kontrolle der Abstände
-pot_neck_d = 7.0       # Gewindehals – NACHMESSEN (Loch = Hals + 0,4; M7 ist bei dieser Bauart üblich)
+pot_neck_d = 9.0       # Gewindehals: gemessen 8–9 mm → Loch 9,4 (bei 8 mm hält die Mutter es trotzdem fest)
 pot_dx, pot_dy = -6.0, 24.0    # Lage relativ zur Spaltenmitte (hinten, frei von den Eck-LEDs)
 
 # Zählwerk (3 Ziffern) – hängt an 4 Säulen unter dem Deckel, M3-Schrauben von unten durch seine Langlöcher
