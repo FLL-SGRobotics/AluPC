@@ -1,11 +1,12 @@
-"""AluPC-Tastenbox – Einbau-Gehäuse für ein Loch in einer Holzplatte (CadQuery). Entwurf 4.
+"""AluPC-Tastenbox – Einbau-Gehäuse für ein Loch in einer Holzplatte (CadQuery). Entwurf 5.
 
-So hoch, dass das 10-Gang-Poti (Ø 22 × 39 mm + Lötfahne) stehend hineinpasst. Ein dünner Rand (Flansch) läuft
+Entwurf 5: kleines Dreh-Poti (Ø ~16 mm, Gewinde M7, eigener Knopf) statt des 10-Gang-Potis; Zählwerk bleibt.
+Ein dünner Rand (Flansch) läuft
 rundum 10 mm über – er liegt auf der Holzplatte auf; oben schauen 16 mm heraus, der Rest steckt unter dem Holz.
 
 Oberseite von links nach rechts: 9 Tastatur-Schalter (MX, 3 × 3) → Steckbrett darunter → rechte Spalte mit
-Zählwerk (Fenster für die 3 Ziffern, hängt an 4 Säulen unter dem Deckel) und dahinter 10-Gang-Poti
-(Gewindehals durch den Deckel, Mutter oben). In jeder Ecke DREI 5-mm-LEDs in einer Reihe (rot, grün, blau).
+Zählwerk (Fenster für die 3 Ziffern, hängt an 4 Säulen unter dem Deckel) und dahinter das Poti
+(Gewindehals durch den Deckel, Zahnscheibe + Mutter oben, Knopf drauf). In jeder Ecke DREI 5-mm-LEDs in einer Reihe (rot, grün, blau).
 
 Zwei Teile:
   * Oberteil mit Flansch. Druck: Oberseite nach UNTEN aufs Bett; Stützen NUR unter dem Rand
@@ -24,7 +25,7 @@ import cadquery as cq
 # ============================================================
 # PARAMETER
 # ============================================================
-box_h = 52.0           # Gesamthöhe (innen 46 mm) – Poti Ø 22 × 39 mm + Lötfahne hinten steht senkrecht darin
+box_h = 52.0           # Gesamthöhe (innen 46 mm) – unverändert, damit die Box weiter ins selbe Holzloch passt
 wall = 2.4
 top_t = 3.0
 corner_r = 8.0
@@ -76,9 +77,10 @@ lip_h = 1.6
 # Rechte Spalte
 col_w = 56.0
 
-# 10-Gang-Poti (DDR, 490.02xx) – Gewindehals durch den Deckel, Mutter + Zahnscheibe oben
-pot_body_d = 22.0      # NACHMESSEN
-pot_neck_d = 10.0      # Gewindehals – NACHMESSEN (Loch = Hals + 0,4)
+# Poti (Bauart WH148/RV16: Gehäuse Ø ~16 mm, Gewindehals M7, Lötfahnen im 5-mm-Raster) – Hals durch den Deckel,
+# Zahnscheibe + Mutter oben. Die kleine Nase neben dem Hals mit der Zange abbiegen (sonst liegt es nicht flach an).
+pot_body_d = 16.0      # aus Fotos geschätzt – nur zur Kontrolle der Abstände
+pot_neck_d = 7.0       # Gewindehals – NACHMESSEN (Loch = Hals + 0,4; M7 ist bei dieser Bauart üblich)
 pot_dx, pot_dy = -6.0, 24.0    # Lage relativ zur Spaltenmitte (hinten, frei von den Eck-LEDs)
 
 # Zählwerk (3 Ziffern) – hängt an 4 Säulen unter dem Deckel, M3-Schrauben von unten durch seine Langlöcher
