@@ -1,12 +1,12 @@
-"""AluPC-Tastenbox – Einbau-Gehäuse für ein Loch in einer Holzplatte (CadQuery). Entwurf 6.
+"""AluPC-Tastenbox – Einbau-Gehäuse für ein Loch in einer Holzplatte (CadQuery). Entwurf 7.
 
-Entwurf 6: ohne Drehregler (kein Poti-Loch), flacher (40 statt 52 mm), nur noch 10 mm über dem Holz,
-Tasten und Steckbrett 8 mm weiter rechts, Zählwerk mitgerückt.
+Entwurf 7: kleines Poti (Gewindehals 8–9 mm, eigener Knopf) statt Zählwerk, zwei Buzzer (links und rechts, schauen
+oben heraus), 40 mm hoch, nur 10 mm über dem Holz.
 Ein dünner Rand (Flansch) läuft rundum 10 mm über – er liegt auf der Holzplatte auf; darüber schaut die Box
 10 mm heraus (mit Rand), der Rest steckt unter dem Holz.
 
-Oberseite von links nach rechts: 9 Tastatur-Schalter (MX, 3 × 3) → Steckbrett darunter → rechte Spalte mit
-Zählwerk (Fenster für die 3 Ziffern, hängt an 4 Säulen unter dem Deckel). In jeder Ecke DREI 5-mm-LEDs in einer Reihe (rot, grün, blau).
+Oberseite von links nach rechts: Buzzer links → 9 Tastatur-Schalter (MX, 3 × 3) → Steckbrett darunter →
+Poti (Gewindehals durch den Deckel, Zahnscheibe + Mutter oben, Knopf drauf) → Buzzer rechts. In jeder Ecke DREI 5-mm-LEDs in einer Reihe (rot, grün, blau).
 
 Zwei Teile:
   * Oberteil mit Flansch. Druck: Oberseite nach UNTEN aufs Bett; Stützen NUR unter dem Rand
@@ -16,7 +16,9 @@ Zwei Teile:
     Auf dem Boden: Rahmen fürs Steckbrett (400 Kontakte) mit Rastleiste für den Bügel aus klemme_pro_micro.py,
     Loch unter dem Zündschloss (falls es länger ist).
 Kabel: USB-C des Pro Micro hinten (Fenster).
-Zählwerk: Maße aus Fotos geschätzt – mit „NACHMESSEN“ markierte Werte vor dem Druck prüfen.
+Buzzer: von OBEN in den Halter drücken (Beine voran, durch das Loch im Halterboden), bis er aufsitzt – dann steht
+er 1 mm über der Oberseite. Raus: von unten durch das Loch drücken.
+Poti und Buzzer: Maße geschätzt – mit „NACHMESSEN“ markierte Werte vor dem Druck prüfen.
 Material: PETG empfohlen (Laschen federn). Alle Maße in mm.
 """
 
@@ -76,23 +78,26 @@ lip_out = 1.2
 lip_h = 1.6
 
 # Rechte Spalte
-col_w = 48.0           # schmaler: Tasten und Steckbrett sind 8 mm nach rechts gerückt
+col_w = 41.0           # rechte Spalte: Poti + rechter Buzzer
 
-# Zählwerk (3 Ziffern) – hängt an 4 Säulen unter dem Deckel, M3-Schrauben von unten durch seine Langlöcher
-cnt_w, cnt_d = 46.0, 36.0     # Grundplatte (Ziffernachse in x) – NACHMESSEN
-cnt_h = 26.0           # Unterkante Grundplatte bis Oberkante Ziffernrollen – NACHMESSEN
-cnt_gap = 1.0          # Luft Ziffernrollen ↔ Deckel
-cnt_holes = [(-21.0, -11.5), (21.0, -11.5), (-21.0, 11.5), (21.0, 11.5)]  # Langloch-Mitten – NACHMESSEN
-cnt_dx = -2.0          # Zählwerk-Mitte relativ zur Spaltenmitte (rechts bleiben 4 mm bis zur Wand)
-cnt_dy = -17.0         # Mitte der Grundplatte (vorne bleibt Platz für die LED-Halter)
-win_w, win_h = 32.0, 13.0      # Fenster für die Ziffernzeile
-win_dy = 15.0          # Ziffernzeile liegt so weit hinter der Plattenmitte – NACHMESSEN
-pillar_d = 6.0
-pillar_hole = 2.5      # M3 selbstschneidend
+# Poti (Bauart WH148/RV16) – Gewindehals durch den Deckel, Zahnscheibe + Mutter oben. Die kleine Nase neben dem
+# Hals mit der Zange abbiegen (sonst liegt es nicht flach an).
+pot_body_d = 16.0      # aus Fotos geschätzt – nur zur Kontrolle der Abstände
+pot_neck_d = 9.0       # Gewindehals: gemessen 8–9 mm → Loch 9,4 (bei 8 mm hält die Mutter es trotzdem fest)
+
+# Zwei Buzzer (links und rechts), Ø 12 × 9,5 mm (übliche Größe) – schauen oben aus dem Deckel heraus
+bz_d = 12.0            # Buzzer-Durchmesser – NACHMESSEN
+bz_h = 9.5             # Buzzer-Höhe ohne Beine – NACHMESSEN
+bz_fit = 12.3          # Bohrung (klemmt leicht; zu stramm → 12,5)
+bz_proud = 1.0         # so weit steht der Buzzer über die Oberseite
+bz_wall = 1.6          # Wand des Halters
+bz_floor_t = 1.0       # Boden des Halters (Buzzer sitzt darauf)
+bz_floor_hole = 9.0    # Loch im Halterboden für die Beine (Abstand meist 7,6 mm)
+bz_edge = 9.5          # Buzzer-Mitte ↔ Innenwand links bzw. rechts
 
 # Abstände zwischen den Bereichen
 gap = 3.0
-key_margin = 12.0      # Abstand der Tasten von der linken Wand (8 mm mehr als Entwurf 5: Tasten weiter rechts)
+key_margin = 19.0      # Abstand der Tasten von der linken Wand: links davon sitzt der Buzzer
 
 # Boden
 base_t = 3.0
@@ -126,7 +131,10 @@ x0 = -inner_w / 2                                   # linke Innenwand
 grid_cx = x0 + key_margin + keys_w / 2
 bb_cx = x0 + key_margin + keys_w + gap + lip_out + rim_out_w / 2
 col_cx = inner_w / 2 - col_w / 2 - 1.0
-cnt_x, cnt_y = col_cx + cnt_dx, cnt_dy
+bz_r_out = bz_fit / 2 + bz_wall
+buzzers = [(x0 + bz_edge, 0.0), (inner_w / 2 - bz_edge, 0.0)]
+col_left = inner_w / 2 - 1.0 - col_w
+pot_x, pot_y = (col_left + buzzers[1][0] - bz_r_out) / 2, 0.0   # mittig zwischen Steckbrett-Seite und Buzzer
 
 # ============================================================
 # OBERTEIL
@@ -162,16 +170,18 @@ for (lx, ly) in leds:
                       .circle(led_fit / 2).extrude(boss_h + 2 * eps))
 shell = shell.cut(cq.Workplane("XY").workplane(offset=under).pushPoints(leds).circle(led_d / 2)
                   .extrude(top_t - led_skin + (eps if led_skin == 0 else 0)))
-# Zählwerk: Fenster (oben leicht angefast) + 4 Säulen bis zur Grundplatte
-shell = shell.cut(cq.Workplane("XY").workplane(offset=under - eps).center(cnt_x, cnt_y + win_dy)
-                  .rect(win_w, win_h).extrude(top_t + 2 * eps).edges(">Z").chamfer(0.8))
-cnt_bottom = under - cnt_gap - cnt_h                 # Unterkante der Zählwerk-Grundplatte
-for hx, hy in cnt_holes:
-    col = (cq.Workplane("XY").workplane(offset=cnt_bottom).center(cnt_x + hx, cnt_y + hy)
-           .circle(pillar_d / 2).extrude(under - cnt_bottom + eps)
-           .cut(cq.Workplane("XY").workplane(offset=cnt_bottom - eps).center(cnt_x + hx, cnt_y + hy)
-                .circle(pillar_hole / 2).extrude(10)))
-    shell = shell.union(col)
+# Poti: Loch für den Gewindehals
+shell = shell.cut(cq.Workplane("XY").center(pot_x, pot_y).circle((pot_neck_d + 0.4) / 2).extrude(box_h + 1))
+# Buzzer-Halter: Rohr unter dem Deckel, oben offen, unten Boden mit Loch für die Beine
+bz_seat = box_h + bz_proud - bz_h                    # hier sitzt die Unterseite des Buzzers auf
+for bx, by in buzzers:
+    holder = (cq.Workplane("XY").workplane(offset=bz_seat - bz_floor_t).center(bx, by)
+              .circle(bz_r_out).extrude(under - (bz_seat - bz_floor_t) + eps))
+    shell = shell.union(holder.intersect(footprint))
+    shell = shell.cut(cq.Workplane("XY").workplane(offset=bz_seat).center(bx, by).circle(bz_fit / 2)
+                      .extrude(box_h - bz_seat + 1))
+    shell = shell.cut(cq.Workplane("XY").workplane(offset=bz_seat - bz_floor_t - eps).center(bx, by)
+                      .circle(bz_floor_hole / 2).extrude(bz_floor_t + 2 * eps))
 
 # Lichtleiste: Schlitz vor den Tasten + Schiene darunter (Streifen von rechts einschieben, Klebeseite nach unten)
 bar_y = -(19.05 + mx_relief / 2 + (box_d / 2 - wall - 19.05 - mx_relief / 2) / 2)  # Mitte zwischen Tasten und Wand
