@@ -1,12 +1,12 @@
-"""AluPC-Tastenbox – Einbau-Gehäuse für ein Loch in einer Holzplatte (CadQuery). Entwurf 5.
+"""AluPC-Tastenbox – Einbau-Gehäuse für ein Loch in einer Holzplatte (CadQuery). Entwurf 6.
 
-Entwurf 5: kleines Dreh-Poti (Ø ~16 mm, Gewindehals 8–9 mm, eigener Knopf) statt des 10-Gang-Potis; Zählwerk bleibt.
-Ein dünner Rand (Flansch) läuft
-rundum 10 mm über – er liegt auf der Holzplatte auf; oben schauen 16 mm heraus, der Rest steckt unter dem Holz.
+Entwurf 6: ohne Drehregler (kein Poti-Loch), flacher (40 statt 52 mm), nur noch 10 mm über dem Holz,
+Tasten und Steckbrett 8 mm weiter rechts, Zählwerk mitgerückt.
+Ein dünner Rand (Flansch) läuft rundum 10 mm über – er liegt auf der Holzplatte auf; darüber schaut die Box
+10 mm heraus (mit Rand), der Rest steckt unter dem Holz.
 
 Oberseite von links nach rechts: 9 Tastatur-Schalter (MX, 3 × 3) → Steckbrett darunter → rechte Spalte mit
-Zählwerk (Fenster für die 3 Ziffern, hängt an 4 Säulen unter dem Deckel) und dahinter das Poti
-(Gewindehals durch den Deckel, Zahnscheibe + Mutter oben, Knopf drauf). In jeder Ecke DREI 5-mm-LEDs in einer Reihe (rot, grün, blau).
+Zählwerk (Fenster für die 3 Ziffern, hängt an 4 Säulen unter dem Deckel). In jeder Ecke DREI 5-mm-LEDs in einer Reihe (rot, grün, blau).
 
 Zwei Teile:
   * Oberteil mit Flansch. Druck: Oberseite nach UNTEN aufs Bett; Stützen NUR unter dem Rand
@@ -16,7 +16,7 @@ Zwei Teile:
     Auf dem Boden: Rahmen fürs Steckbrett (400 Kontakte) mit Rastleiste für den Bügel aus klemme_pro_micro.py,
     Loch unter dem Zündschloss (falls es länger ist).
 Kabel: USB-C des Pro Micro hinten (Fenster).
-Zählwerk und Poti: Maße aus Fotos geschätzt – mit „NACHMESSEN“ markierte Werte vor dem Druck prüfen.
+Zählwerk: Maße aus Fotos geschätzt – mit „NACHMESSEN“ markierte Werte vor dem Druck prüfen.
 Material: PETG empfohlen (Laschen federn). Alle Maße in mm.
 """
 
@@ -25,13 +25,14 @@ import cadquery as cq
 # ============================================================
 # PARAMETER
 # ============================================================
-box_h = 52.0           # Gesamthöhe (innen 46 mm) – unverändert, damit die Box weiter ins selbe Holzloch passt
+box_h = 40.0           # Gesamthöhe (innen 37 mm): Zählwerk 26 mm + Luft, Steckbrett mit Pro Micro und Kabeln darunter
 wall = 2.4
 top_t = 3.0
 corner_r = 8.0
 flange = 10.0          # Rand rundum über die Box hinaus
 flange_t = 2.5         # Dicke des Randes
-flange_z = box_h - 16.0  # Höhe der Rand-Mitte über der Unterkante: darüber schaut die Box 16 mm aus dem Holz
+above_wood = 10.0      # so weit schaut die Box über die Holzplatte (Oberkante Holz bis Oberseite Deckel)
+flange_z = box_h - above_wood + flange_t / 2  # Höhe der Rand-Mitte über der Unterkante (Rand liegt auf dem Holz)
 flange_edge_r = 1.2    # Kanten am Rand gerundet
 top_r = 3.0            # obere Kante der Box gerundet (steht über die Holzplatte)
 
@@ -75,20 +76,14 @@ lip_out = 1.2
 lip_h = 1.6
 
 # Rechte Spalte
-col_w = 56.0
-
-# Poti (Bauart WH148/RV16: Gehäuse Ø ~16 mm, Gewindehals 8–9 mm, Lötfahnen im 5-mm-Raster) – Hals durch den Deckel,
-# Zahnscheibe + Mutter oben. Die kleine Nase neben dem Hals mit der Zange abbiegen (sonst liegt es nicht flach an).
-pot_body_d = 16.0      # aus Fotos geschätzt – nur zur Kontrolle der Abstände
-pot_neck_d = 9.0       # Gewindehals: gemessen 8–9 mm → Loch 9,4 (bei 8 mm hält die Mutter es trotzdem fest)
-pot_dx, pot_dy = -6.0, 24.0    # Lage relativ zur Spaltenmitte (hinten, frei von den Eck-LEDs)
+col_w = 48.0           # schmaler: Tasten und Steckbrett sind 8 mm nach rechts gerückt
 
 # Zählwerk (3 Ziffern) – hängt an 4 Säulen unter dem Deckel, M3-Schrauben von unten durch seine Langlöcher
 cnt_w, cnt_d = 46.0, 36.0     # Grundplatte (Ziffernachse in x) – NACHMESSEN
 cnt_h = 26.0           # Unterkante Grundplatte bis Oberkante Ziffernrollen – NACHMESSEN
 cnt_gap = 1.0          # Luft Ziffernrollen ↔ Deckel
 cnt_holes = [(-21.0, -11.5), (21.0, -11.5), (-21.0, 11.5), (21.0, 11.5)]  # Langloch-Mitten – NACHMESSEN
-cnt_dx = -6.0          # nach links gerückt: rechts vorne sitzen die Eck-LEDs
+cnt_dx = -2.0          # Zählwerk-Mitte relativ zur Spaltenmitte (rechts bleiben 4 mm bis zur Wand)
 cnt_dy = -17.0         # Mitte der Grundplatte (vorne bleibt Platz für die LED-Halter)
 win_w, win_h = 32.0, 13.0      # Fenster für die Ziffernzeile
 win_dy = 15.0          # Ziffernzeile liegt so weit hinter der Plattenmitte – NACHMESSEN
@@ -97,7 +92,7 @@ pillar_hole = 2.5      # M3 selbstschneidend
 
 # Abstände zwischen den Bereichen
 gap = 3.0
-key_margin = 4.0       # Abstand der Tasten von der linken Wand (Platz für die Rastlasche)
+key_margin = 12.0      # Abstand der Tasten von der linken Wand (8 mm mehr als Entwurf 5: Tasten weiter rechts)
 
 # Boden
 base_t = 3.0
@@ -131,7 +126,6 @@ x0 = -inner_w / 2                                   # linke Innenwand
 grid_cx = x0 + key_margin + keys_w / 2
 bb_cx = x0 + key_margin + keys_w + gap + lip_out + rim_out_w / 2
 col_cx = inner_w / 2 - col_w / 2 - 1.0
-pot_x, pot_y = col_cx + pot_dx, pot_dy
 cnt_x, cnt_y = col_cx + cnt_dx, cnt_dy
 
 # ============================================================
@@ -168,8 +162,6 @@ for (lx, ly) in leds:
                       .circle(led_fit / 2).extrude(boss_h + 2 * eps))
 shell = shell.cut(cq.Workplane("XY").workplane(offset=under).pushPoints(leds).circle(led_d / 2)
                   .extrude(top_t - led_skin + (eps if led_skin == 0 else 0)))
-# Poti: Loch für den Gewindehals
-shell = shell.cut(cq.Workplane("XY").center(pot_x, pot_y).circle((pot_neck_d + 0.4) / 2).extrude(box_h + 1))
 # Zählwerk: Fenster (oben leicht angefast) + 4 Säulen bis zur Grundplatte
 shell = shell.cut(cq.Workplane("XY").workplane(offset=under - eps).center(cnt_x, cnt_y + win_dy)
                   .rect(win_w, win_h).extrude(top_t + 2 * eps).edges(">Z").chamfer(0.8))
