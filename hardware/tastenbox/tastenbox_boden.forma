@@ -1,0 +1,13 @@
+units("mm")
+# Boden (Entwurf 7) – erzeugt von tastenbox_forma.py, Maße aus tastenbox_gehaeuse.py
+boden = box(182.3, 89.6, 3, z0=0) | bevel(vertical, 5.3, segs=6)
+boden = boden | add(box(2, 10, 18.05), at=[(-90.25, 0, 11.975)])
+_nase = extrude2d([(-89.25, 21), (-91.25, 21), (-93.55, 17.8), (-93.55, 17), (-91.25, 15.49), (-89.25, 15.49)], -5, 5) | rot(90, 0, 0)
+boden = boden | add(_nase)
+boden = boden | add(box(2, 10, 18.05), at=[(90.25, 0, 11.975)])
+_nase = extrude2d([(89.25, 15.49), (91.25, 15.49), (93.55, 17), (93.55, 17.8), (91.25, 21), (89.25, 21)], -5, 5) | rot(90, 0, 0)
+boden = boden | add(_nase)
+_rahmen = box(60.2, 88.2, 6, at=(16.15, 0, 5.975)) | cut(box(56.2, 84.2, 8, at=(16.15, 0, 6)))
+_rahmen = _rahmen | add(box(1.25, 80.2, 1.6), at=[(-14.525, 0, 8.2), (46.825, 0, 8.2)])
+boden = boden | add(_rahmen)
+boden = boden | mat("PETG", color=(0.42, 0.56, 0.40), roughness=0.55)
